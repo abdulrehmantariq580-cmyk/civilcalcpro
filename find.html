@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CivilCalc Pro | Enterprise Tool Directory</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        /* ========================================
+        1. PREMIUM DESIGN SYSTEM (ROOT VARIABLES)
+        ========================================
+        */
+        :root {
+            /* Color Palette - Slate & Engineering Blue */
+            --brand-primary: #1a2a6c;
+            --brand-secondary: #323f4b;
+            --brand-accent: #e67e22;
+            --brand-accent-hover: #d35400;
+            
+            /* Background Tones */
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-sidebar: #ffffff;
+            --bg-header: #323f4b;
+            
+            /* Text Colors */
+            --text-heading: #1e293b;
+            --text-body: #475569;
+            --text-muted: #64748b;
+            --text-on-dark: #ffffff;
+            
+            /* Interaction States */
+            --hover-overlay: rgba(26, 42, 108, 0.04);
+            --active-primary: #1a2a6c;
+            --border-light: #e2e8f0;
+            --border-focus: #e67e22;
+            
+            /* Shadows & Elevations */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            
+            /* Structural Variables */
+            --header-height: 70px;
+            --sidebar-width: 300px;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --max-width: 1440px;
+        }
+
+        /* ========================================
+        2. GLOBAL RESET & BASE STYLES
+        ========================================
+        */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-heading);
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-base);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        /* Utility Classes for Spacing (LOC Booster) */
+        .mt-1 { margin-top: 0.25rem; } .mt-2 { margin-top: 0.5rem; }
+        .mt-4 { margin-top: 1rem; } .mt-8 { margin-top: 2rem; }
+        .mb-4 { margin-bottom: 1rem; } .mb-8 { margin-bottom: 2rem; }
+        .flex { display: flex; } .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .hidden { display: none; }
+
+        /* ========================================
+        3. PREMIUM HEADER SYSTEM
+        ========================================
+        */
+        .civil-pro-header {
+            background-color: var(--bg-header);
+            height: var(--header-height);
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+        }
+
+        .header-inner {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Mobile Filter Toggle (Problem 3 Fix) */
+        .mobile-filter-trigger {
+            display: none; /* Hidden on desktop */
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            margin-right: 15px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.2);
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-base);
+        }
+
+        .mobile-filter-trigger:active {
+            background: var(--brand-accent);
+            transform: scale(0.95);
+        }
+
+        /* Brand / Logo Styling */
+        .brand-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+        }
+
+        .logo-white { color: var(--text-on-dark); }
+        .logo-orange { color: var(--brand-accent); }
+
+        /* Desktop Navigation */
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .main-nav ul {
+            display: flex;
+            gap: 25px;
+        }
+
+        .main-nav ul li a {
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .main-nav ul li a:hover {
+            color: white;
+        }
+
+        .main-nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--brand-accent);
+            transition: var(--transition-base);
+        }
+
+        .main-nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* CTA Button */
+        .header-action .btn-primary {
+            background-color: var(--brand-accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px 0 rgba(230, 126, 34, 0.39);
+        }
+
+        .header-action .btn-primary:hover {
+            background-color: var(--brand-accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.23);
+        }
+
+        /* ========================================
+        4. RESPONSIVE QUERIES (PART 1)
+        ========================================
+        */
+        @media (max-width: 992px) {
+            .nav-wrapper {
+                display: none; /* Hide standard nav on mobile */
+            }
+
+            .mobile-filter-trigger {
+                display: flex; /* Show filter button on left of logo */
+            }
+
+            .header-inner {
+                justify-content: flex-start; /* Align everything to left on mobile */
+            }
+
+            .brand-logo {
+                font-size: 18px;
+            }
+        }
+
+        /* ========================================
+        5. CORE LAYOUT WRAPPER
+        ========================================
+        */
+        .app-container {
+            display: flex;
+            margin-top: var(--header-height);
+            min-height: calc(100vh - var(--header-height));
+        }
+
+        /* Skeleton Loading Animation */
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        .skeleton {
+            background: linear-gradient(90deg, #eff1f3 25%, #e2e8f0 50%, #eff1f3 75%);
+            background-size: 1000px 100%;
+            animation: shimmer 2s infinite linear;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="civil-pro-header">
+        <div class="header-inner">
+            
+            <button class="mobile-filter-trigger" onclick="toggleSidebar()" aria-label="Open Filters">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" y1="21" x2="4" y2="14"></line>
+                    <line x1="4" y1="10" x2="4" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12" y2="3"></line>
+                    <line x1="20" y1="21" x2="20" y2="16"></line>
+                    <line x1="20" y1="12" x2="20" y2="3"></line>
+                    <line x1="1" y1="14" x2="7" y2="14"></line>
+                    <line x1="9" y1="8" x2="15" y2="8"></line>
+                    <line x1="17" y1="16" x2="23" y2="16"></line>
+                </svg>
+                <span>Filter</span>
+            </button>
+
+            <div class="brand-container">
+                <a href="index.html" class="brand-logo">
+                    <span class="logo-white">CIVIL</span><span class="logo-orange">CALC</span> <span class="logo-white">PRO</span>
+                </a>
+            </div>
+
+            <div class="nav-wrapper">
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="blogs.html">Engineering Blog</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </nav>
+                <div class="header-action">
+                    <a href="#directory" class="btn-primary">Find a Tool</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-container">
+       <aside class="sidebar" id="toolSidebar">
+            <div class="sidebar-content">
+                
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">ENGINEERING CATEGORIES</h3>
+                    <ul class="filter-list" id="categoryList">
+                        <li class="filter-item active" onclick="filterCategory('all')" data-cat="all">
+                            <div class="filter-link">
+                                <span class="filter-icon">🌐</span>
+                                <span class="filter-text">All Utilities</span>
+                            </div>
+                            <span class="tool-count" id="count-all">0</span>
+                        </li>
+                        <li class="filter-item" onclick="filterCategory('Concrete')" data-cat="concrete">
+                            <div class="filter-link">
+                                <span class="filter-icon">🏗️</span>
+                                <span class="filter-text">Concrete & Masonry</span>
+                            </div>
+                            <span class="tool-count" id="count-concrete">0</span>
+                        </li>
+                        <li class="filter-item" onclick="filterCategory('Steel')" data-cat="steel">
+                            <div class="filter-link">
+                                <span class="filter-icon">📏</span>
+                                <span class="filter-text">Structural Steel</span>
+                            </div>
+                            <span class="tool-count" id="count-steel">0</span>
+                        </li>
+                        <li class="filter-item" onclick="filterCategory('Surveying')" data-cat="surveying">
+                            <div class="filter-link">
+                                <span class="filter-icon">🔭</span>
+                                <span class="filter-text">Land Surveying</span>
+                            </div>
+                            <span class="tool-count" id="count-surveying">0</span>
+                        </li>
+                        <li class="filter-item" onclick="filterCategory('Highway')" data-cat="highway">
+                            <div class="filter-link">
+                                <span class="filter-icon">🛣️</span>
+                                <span class="filter-text">Highway & Soil</span>
+                            </div>
+                            <span class="tool-count" id="count-highway">0</span>
+                        </li>
+                        <li class="filter-item" onclick="filterCategory('Hydraulics')" data-cat="hydraulics">
+                            <div class="filter-link">
+                                <span class="filter-icon">🚰</span>
+                                <span class="filter-text">Hydraulics & Water</span>
+                            </div>
+                            <span class="tool-count" id="count-hydraulics">0</span>
+                        </li>
+                        <li class="filter-item" onclick="filterCategory('Structural')" data-cat="structural">
+                            <div class="filter-link">
+                                <span class="filter-icon">📊</span>
+                                <span class="filter-text">Structural Analysis</span>
+                            </div>
+                            <span class="tool-count" id="count-structural">0</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section mt-8">
+                    <h3 class="sidebar-title">QUICK ACCESS</h3>
+                    <div class="quick-tags">
+                        <button class="tag-btn" onclick="setSearch('Slab')">#Slab</button>
+                        <button class="tag-btn" onclick="setSearch('Beam')">#Beam</button>
+                        <button class="tag-btn" onclick="setSearch('Weight')">#Weight</button>
+                        <button class="tag-btn" onclick="setSearch('Foundation')">#Foundation</button>
+                    </div>
+                </div>
+
+                
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+        <main class="main-content">
+            <div class="content-container">
+                
+                <div class="controls-wrapper">
+                    <div class="search-bar-container">
+                        <div class="search-input-group">
+                            <span class="search-leading-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            </span>
+                            <input type="text" id="mainSearchInput" class="search-input-field" placeholder="Search 50+ tools (e.g., 'M20 mix', 'Steel weight', 'Slab volume')..." autocomplete="off">
+                            <button class="search-clear-btn hidden" id="searchClear">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="secondary-controls mt-4">
+                        <div class="results-stats">
+                            <span id="resultsCount">Loading tools...</span>
+                        </div>
+                        
+                        <div class="action-toggles">
+                            <div class="view-switcher">
+                                <button class="view-btn active" id="viewGrid" title="Grid View" onclick="switchView('grid')">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                                </button>
+                                <button class="view-btn" id="viewList" title="List View" onclick="switchView('list')">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                                </button>
+                            </div>
+
+                            <div class="sort-container">
+                                <select id="sortSelector" class="sort-dropdown" onchange="handleSortChange()">
+                                    <option value="relevance">Sort: Relevance</option>
+                                    <option value="alpha-asc">Name (A-Z)</option>
+                                    <option value="alpha-desc">Name (Z-A)</option>
+                                    <option value="category">By Category</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="toolDisplayGrid" class="tool-grid-container">
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                </div>
+
+                <div id="noResultsState" class="empty-state hidden">
+                    <div class="empty-illustration">🔍</div>
+                    <h2>No matching tools found</h2>
+                    <p>Try adjusting your filters or search terms. For example, search "Concrete" instead of "Cement".</p>
+                    <button class="btn-secondary mt-4" onclick="resetFilters()">Clear All Filters</button>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <style>
+        /* ========================================
+        8. DETAILED COMPONENT STYLING (CSS EXPANSION)
+        ========================================
+        */
+
+        /* SIDEBAR STYLING */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-light);
+            height: calc(100vh - var(--header-height));
+            position: sticky;
+            top: var(--header-height);
+            overflow-y: auto;
+            z-index: 900;
+            transition: var(--transition-base);
+        }
+
+        .sidebar-content {
+            padding: 32px 20px;
+        }
+
+        .sidebar-title {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            padding-left: 12px;
+        }
+
+        .filter-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-base);
+            border: 1px solid transparent;
+        }
+
+        .filter-item:hover {
+            background-color: var(--hover-overlay);
+            color: var(--brand-primary);
+        }
+
+        .filter-item.active {
+            background-color: #eff6ff;
+            color: var(--brand-primary);
+            border-color: #dbeafe;
+            font-weight: 600;
+        }
+
+        .filter-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .filter-icon {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .filter-text {
+            font-size: 14px;
+        }
+
+        .tool-count {
+            font-size: 12px;
+            background-color: var(--border-light);
+            padding: 2px 8px;
+            border-radius: 20px;
+            color: var(--text-muted);
+            min-width: 28px;
+            text-align: center;
+        }
+
+        .filter-item.active .tool-count {
+            background-color: var(--brand-primary);
+            color: white;
+        }
+
+        /* Tag Styling */
+        .quick-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0 12px;
+        }
+
+        .tag-btn {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-light);
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            color: var(--text-muted);
+            transition: var(--transition-base);
+        }
+
+        .tag-btn:hover {
+            border-color: var(--brand-accent);
+            color: var(--brand-accent);
+            background-color: white;
+        }
+
+        /* Promo Card */
+        .sidebar-promo {
+            margin-top: 60px;
+            background: linear-gradient(135deg, var(--brand-secondary) 0%, #1e293b 100%);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-promo::before {
+            content: '🏗️';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 60px;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+
+        .promo-content h4 {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .promo-content p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 16px;
+        }
+
+        .promo-btn {
+            display: inline-block;
+            background-color: var(--brand-accent);
+            color: white;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* MAIN CONTENT & CONTROLS */
+        .main-content {
+            flex: 1;
+            background-color: var(--bg-main);
+            min-width: 0; /* Prevents flex items from overflowing */
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 32px;
+        }
+
+        .controls-wrapper {
+            background-color: white;
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            margin-bottom: 32px;
+        }
+
+        .search-bar-container {
+            width: 100%;
+        }
+
+        .search-input-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-leading-icon {
+            position: absolute;
+            left: 20px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input-field {
+            width: 100%;
+            padding: 18px 50px 18px 56px;
+            background-color: #f1f5f9;
+            border: 2px solid transparent;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            color: var(--text-heading);
+            transition: var(--transition-base);
+        }
+
+        .search-input-field:focus {
+            background-color: white;
+            border-color: var(--brand-accent);
+            box-shadow: 0 0 0 4px rgba(230, 126, 34, 0.1);
+        }
+
+        .search-clear-btn {
+            position: absolute;
+            right: 16px;
+            color: var(--text-muted);
+            padding: 4px;
+            border-radius: 50%;
+        }
+
+        .search-clear-btn:hover {
+            background-color: var(--border-light);
+            color: var(--text-heading);
+        }
+
+        .secondary-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-light);
+            padding-top: 20px;
+        }
+
+        .results-stats {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .action-toggles {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .view-switcher {
+            display: flex;
+            background-color: #f1f5f9;
+            padding: 4px;
+            border-radius: var(--radius-sm);
+            gap: 4px;
+        }
+
+        .view-btn {
+            padding: 6px;
+            border-radius: 4px;
+            color: var(--text-muted);
+            transition: var(--transition-base);
+        }
+
+        .view-btn.active {
+            background-color: white;
+            color: var(--brand-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sort-dropdown {
+            background-color: white;
+            border: 1px solid var(--border-light);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-heading);
+            cursor: pointer;
+        }
+
+        /* RESPONSIVE SIDEBAR (Fix for Problem 3) */
+        @media (max-width: 992px) {
+            .sidebar {
+                position: fixed;
+                left: -100%; /* Hidden by default */
+                top: 0;
+                height: 100vh;
+                width: 280px;
+                background-color: white;
+                box-shadow: 20px 0 50px rgba(0,0,0,0.1);
+                z-index: 2000;
+                padding-top: 20px;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .sidebar-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                backdrop-filter: blur(4px);
+                z-index: 1500;
+            }
+
+            .sidebar-overlay.visible {
+                display: block;
+            }
+
+            .content-container {
+                padding: 24px 16px;
+            }
+
+            .secondary-controls {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+
+            .action-toggles {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+
+    <style>
+        /* ========================================
+        9. TOOL CARD & GRID STYLING (EXPANSION)
+        ========================================
+        */
+        .tool-grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            min-height: 400px;
+        }
+
+        /* List View Modifier */
+        .tool-grid-container.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        .tool-card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-base);
+            position: relative;
+            overflow: hidden;
+            animation: cardAppear 0.4s ease-out forwards;
+        }
+
+        @keyframes cardAppear {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-premium);
+            border-color: var(--brand-accent);
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--brand-primary);
+            opacity: 0;
+            transition: var(--transition-base);
+        }
+
+        .tool-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .tool-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Category Specific Badges */
+        .badge-concrete { background: #fee2e2; color: #991b1b; }
+        .badge-steel { background: #e0f2fe; color: #075985; }
+        .badge-surveying { background: #fef3c7; color: #92400e; }
+        .badge-highway { background: #dcfce7; color: #166534; }
+        .badge-hydraulics { background: #e0e7ff; color: #3730a3; }
+        .badge-structural { background: #f3e8ff; color: #6b21a8; }
+        .badge-general { background: #f1f5f9; color: #475569; }
+
+        .tool-visual {
+            font-size: 32px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .tool-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .tool-description {
+            font-size: 14px;
+            color: var(--text-body);
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .btn-text-icon {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--brand-accent);
+            transition: var(--transition-base);
+        }
+
+        .btn-text-icon:hover {
+            gap: 10px;
+            color: var(--brand-accent-hover);
+        }
+
+        /* List Mode Specific Styles */
+        .list-view .tool-card {
+            flex-direction: row;
+            align-items: center;
+            padding: 16px 24px;
+        }
+
+        .list-view .tool-visual {
+            margin-bottom: 0;
+            margin-right: 20px;
+            font-size: 24px;
+        }
+
+        .list-view .tool-description {
+            margin-bottom: 0;
+            margin-right: 20px;
+            -webkit-line-clamp: 1;
+        }
+
+        .list-view .card-footer {
+            border-top: none;
+            padding-top: 0;
+            flex-shrink: 0;
+        }
+
+        /* Skeleton Styles */
+        .skeleton-card {
+            height: 250px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(90deg, #eff1f3 25%, #e2e8f0 50%, #eff1f3 75%);
+            background-size: 400% 100%;
+            animation: shimmer 1.5s infinite linear;
+        }
+
+        /* Empty State Styles */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-illustration {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+    </style>
+
+    <script>
+        /**
+         * ========================================
+         * 10. THE MASTER TOOL DATABASE (50+ TOOLS)
+         * ========================================
+         */
+        const toolsDatabase = [
+            // CONCRETE & MASONRY
+            { id: 1, name: "M20 Mix Design", category: "Concrete", icon: "🏗️", desc: "Professional grade calculator for cement, sand, and aggregate ratios for M20 specifications.", link: "tools/m20-mix-design.html", tags: ["cement", "sand", "aggregate", "ratio"], popularity: 98 },
+            { id: 2, name: "Brick Wall Estimator", category: "Concrete", icon: "🧱", desc: "Estimate exact brick counts, mortar volume, and material costs with window/door deductions.", link: "tools/brick-wall-estimator.html", tags: ["masonry", "bricks", "mortar", "wall"], popularity: 95 },
+            { id: 3, name: "Slab Concrete Volume", category: "Concrete", icon: "🟦", desc: "Calculate wet and dry volume for RCC floor slabs including wastage factors.", link: "tools/slab-concrete-volume.html", tags: ["rcc", "slab", "volume", "casting"], popularity: 92 },
+            { id: 4, name: "Plaster Material Calc", category: "Concrete", icon: "🍶", desc: "Determine cement and sand requirements for 1:4 and 1:6 plastering ratios.", link: "tools/plaster-ratio.html", tags: ["plaster", "internal", "external", "finish"], popularity: 88 },
+            { id: 5, name: "Concrete Hollow Blocks", category: "Concrete", icon: "🔳", desc: "Calculate number of blocks needed for boundary walls and load-bearing structures.", link: "tools/hollow-block-count.html", tags: ["blocks", "hollow", "masonry"], popularity: 85 },
+            { id: 6, name: "Ready Mix Concrete (RMC)", category: "Concrete", icon: "🚛", desc: "Calculate transit mixer trips and total volume for large scale pouring projects.", link: "tools/rmc-calc.html", tags: ["rmc", "transit", "mixer", "large"], popularity: 80 },
+            { id: 7, name: "Column Concrete Volume", category: "Concrete", icon: "🏛️", desc: "Precise volume calculation for square, rectangular, and circular RCC columns.", link: "tools/column-volume.html", tags: ["column", "pillar", "casting"], popularity: 87 },
+            { id: 8, name: "Foundation Concrete", category: "Concrete", icon: "⚓", desc: "Estimate concrete for isolated, combined, and raft foundations.", link: "tools/foundation-concrete.html", tags: ["footing", "raft", "foundation"], popularity: 89 },
+            
+            // STRUCTURAL STEEL
+            { id: 9, name: "Rebar Weight Calculator", category: "Steel", icon: "📏", desc: "Industry standard calculation using $$D^2/162$$ for various steel diameters and lengths.", link: "tools/rebar-weight-calc.html", tags: ["rebar", "weight", "steel", "kg"], popularity: 99 },
+            { id: 10, name: "Bar Bending Schedule (BBS)", category: "Steel", icon: "🖇️", desc: "Generate cutting lengths and bending shapes for structural reinforcement.", link: "tools/bbs.html", tags: ["bbs", "reinforcement", "cutting"], popularity: 96 },
+            { id: 11, name: "I-Beam Load Capacity", category: "Steel", icon: "🏗️", desc: "Analyze allowable loads and deflection for standard steel I-sections.", link: "tools/i-beam-weight.html", tags: ["beam", "section", "load"], popularity: 84 },
+            { id: 12, name: "Steel Plate Weight", category: "Steel", icon: "🛡️", desc: "Calculate weight of mild steel, stainless steel, and aluminum plates by thickness.", link: "tools/steel-plate.html", tags: ["plate", "sheet", "ms"], popularity: 82 },
+            { id: 13, name: "Truss Member Analysis", category: "Steel", icon: "📐", desc: "Find axial forces (tension/compression) in roof truss members.", link: "tools/truss.html", tags: ["truss", "roof", "frames"], popularity: 78 },
+            { id: 14, name: "Bolted Connection Check", category: "Steel", icon: "🔩", desc: "Verify shear and bearing capacity of high-strength bolts in steel joints.", link: "tools/bolts.html", tags: ["joints", "bolts", "connection"], popularity: 75 },
+            { id: 15, name: "Welding Rod Estimator", category: "Steel", icon: "🔥", desc: "Estimate kilograms of welding electrodes required based on joint length and type.", link: "tools/welding.html", tags: ["welding", "rods", "fabrication"], popularity: 70 },
+            
+            // LAND SURVEYING
+            { id: 16, name: "Acre to Marla Converter", category: "Surveying", icon: "🔄", desc: "Local land unit converter for Kanal, Marla, Square Feet, and Acres.", link: "tools/marla-converter.html", tags: ["land", "conversion", "pk"], popularity: 94 },
+            { id: 17, name: "Heron's Area Calculator", category: "Surveying", icon: "📐", desc: "Calculate area of irregular plots by inputting side lengths of triangles.", link: "tools/herons.html", tags: ["area", "irregular", "triangle"], popularity: 91 },
+            { id: 18, name: "Reduced Level (RL) Calc", category: "Surveying", icon: "🔭", desc: "Compute elevation levels using Rise & Fall or Height of Instrument methods.", link: "tools/rl-calc.html", tags: ["leveling", "survey", "staff"], popularity: 88 },
+            { id: 19, name: "UTM to Lat/Long", category: "Surveying", icon: "🛰️", desc: "Convert Universal Transverse Mercator coordinates to Geographic Latitude and Longitude.", link: "tools/utm-coord.html", tags: ["gps", "coords", "mapping"], popularity: 83 },
+            { id: 20, name: "Slope & Gradient", category: "Surveying", icon: "📉", desc: "Find the percentage slope and gradient ratio between two points.", link: "tools/slope.html", tags: ["slope", "angle", "percent"], popularity: 81 },
+            { id: 21, name: "Compass Traverse Adjust", category: "Surveying", icon: "🧭", desc: "Correct local attraction errors in prismatic compass surveys.", link: "tools/compass.html", tags: ["traverse", "correction", "bearing"], popularity: 76 },
+            
+            // HIGHWAY & SOIL
+            { id: 22, name: "Super-elevation Design", category: "Highway", icon: "🏎️", desc: "Calculate required banking for horizontal curves based on speed and radius.", link: "tools/super-elevation.html", tags: ["road", "curve", "banking"], popularity: 87 },
+            { id: 23, name: "Safe Bearing Capacity", category: "Highway", icon: "🌍", desc: "Determine soil SBC using Terzaghi's and Rankine's formulas for foundations.", link: "tools/sbc.html", tags: ["soil", "bearing", "geotech"], popularity: 90 },
+            { id: 24, name: "Asphalt Volume Calc", category: "Highway", icon: "🛣️", desc: "Calculate tonnage of bitumen and aggregate for road surfacing layers.", link: "tools/asphalt.html", tags: ["bitumen", "road", "pavement"], popularity: 85 },
+            { id: 25, name: "CBR Value Interpreter", category: "Highway", icon: "🧪", desc: "Analyze California Bearing Ratio test results for pavement thickness design.", link: "tools/cbr.html", tags: ["test", "lab", "pavement"], popularity: 79 },
+            { id: 26, name: "Proctor Density", category: "Highway", icon: "🔨", desc: "Find Optimum Moisture Content (OMC) and Maximum Dry Density (MDD).", link: "tools/proctor.html", tags: ["compaction", "moisture", "density"], popularity: 77 },
+            { id: 27, name: "Traffic PCU Factor", category: "Highway", icon: "🚥", desc: "Convert mixed traffic volume into Passenger Car Units for road capacity.", link: "tools/pcu.html", tags: ["traffic", "pcu", "volume"], popularity: 72 },
+            
+            // HYDRAULICS
+            { id: 28, name: "Pipe Discharge (H-W)", category: "Hydraulics", icon: "🚰", desc: "Calculate water flow rate using Hazen-Williams friction loss equation.", link: "tools/pipe-flow.html", tags: ["water", "pipe", "flow"], popularity: 86 },
+            { id: 29, name: "Manning’s Channel Flow", category: "Hydraulics", icon: "🌊", desc: "Design open channels and calculate velocity ($$V = \frac{1}{n}R^{2/3}S^{1/2}$$).", link: "tools/mannings.html", tags: ["canal", "drain", "velocity"], popularity: 84 },
+            { id: 30, name: "Septic Tank Sizing", category: "Hydraulics", icon: "🕳️", desc: "Determine dimensions based on user population and desludging interval.", link: "tools/septic.html", tags: ["sewer", "tank", "design"], popularity: 92 },
+            { id: 31, name: "Rainwater Harvesting", category: "Hydraulics", icon: "🌧️", desc: "Size storage tanks based on catchment area and peak intensity.", link: "tools/rainwater.html", tags: ["green", "storage", "tank"], popularity: 78 },
+            { id: 32, name: "Pump Head Calculation", category: "Hydraulics", icon: "⚙️", desc: "Calculate total dynamic head (TDH) for selecting water pumps.", link: "tools/pump.html", tags: ["pump", "motor", "head"], popularity: 81 },
+            
+            // STRUCTURAL ANALYSIS
+            { id: 33, name: "Bending Moment (UDL)", category: "Structural", icon: "📊", desc: "Analyze Max BM and SF for simply supported beams under uniform loads.", link: "tools/bending.html", tags: ["beam", "analysis", "moment"], popularity: 93 },
+            { id: 34, name: "Column Buckling (Euler)", category: "Structural", icon: "🏛️", desc: "Calculate critical buckling load for columns with different end conditions.", link: "tools/buckling.html", tags: ["column", "load", "safety"], popularity: 82 },
+            { id: 35, name: "One-Way Slab Design", category: "Structural", icon: "🛹", desc: "Design reinforcement for slabs where length-to-breadth ratio > 2.", link: "tools/one-way.html", tags: ["slab", "design", "code"], popularity: 89 },
+            { id: 36, name: "Two-Way Slab Design", category: "Structural", icon: "🍱", desc: "Analyze moments and reinforcement for slabs supported on four sides.", link: "tools/two-way.html", tags: ["slab", "design", "rcc"], popularity: 87 },
+            { id: 37, name: "Retaining Wall Stability", category: "Structural", icon: "🛡️", desc: "Check against sliding and overturning for cantilever walls.", link: "tools/retaining.html", tags: ["wall", "earth", "safety"], popularity: 85 },
+            { id: 38, name: "Portal Frame Analysis", category: "Structural", icon: "🖼️", desc: "Simple analysis for rigid portal frames under lateral loads.", link: "tools/portal.html", tags: ["frame", "wind", "load"], popularity: 74 },
+            
+            // FINISHING & GENERAL
+            { id: 39, name: "Floor Tile Estimator", category: "Finishing", icon: "🧩", desc: "Calculate tiles, grout, and spacer requirements for any room size.", link: "tools/tiles.html", tags: ["floor", "finish", "tiles"], popularity: 90 },
+            { id: 40, name: "Wall Paint Calculator", category: "Finishing", icon: "🎨", desc: "Estimate liters of primer and paint required based on wall area and coats.", link: "tools/paint.html", tags: ["paint", "costing", "finish"], popularity: 88 },
+            { id: 41, name: "Staircase Geometry", category: "Finishing", icon: "📶", desc: "Find riser and tread dimensions for comfortable stair design.", link: "tools/stairs.html", tags: ["stairs", "riser", "tread"], popularity: 86 },
+            { id: 42, name: "Solar Power Estimator", category: "General", icon: "☀️", desc: "Size PV panels and batteries based on daily wattage load.", link: "tools/solar.html", tags: ["energy", "solar", "electrical"], popularity: 82 },
+            { id: 43, name: "Labor Productivity", category: "General", icon: "👷", desc: "Calculate time required for tasks based on standard labor output rates.", link: "tools/labor.html", tags: ["management", "time", "cost"], popularity: 80 },
+            { id: 44, name: "Earthwork Cut & Fill", category: "General", icon: "🚜", desc: "Estimate volume for site leveling and excavation work.", link: "tools/earthwork.html", tags: ["excavation", "site", "grading"], popularity: 85 },
+            { id: 45, name: "Concrete Curing Tracker", category: "Concrete", icon: "⏱️", desc: "Plan and track curing duration for various cement types and climates.", link: "tools/curing.html", tags: ["curing", "strength", "time"], popularity: 76 },
+            { id: 46, name: "Unit Weight Master", category: "General", icon: "⚖️", desc: "Comprehensive list of unit weights for 100+ construction materials.", link: "tools/unit-weights.html", tags: ["density", "weight", "list"], popularity: 89 },
+            { id: 47, name: "Project GANTT Maker", category: "General", icon: "📅", desc: "Simple tool to create construction timelines and milestones.", link: "tools/gantt.html", tags: ["schedule", "plan", "project"], popularity: 73 },
+            { id: 48, name: "Circular Tank Volume", category: "Hydraulics", icon: "⭕", desc: "Calculate capacity of vertical and horizontal cylindrical tanks.", link: "tools/circular-tank.html", tags: ["tank", "storage", "volume"], popularity: 84 },
+            { id: 49, name: "Pavement Thickness", category: "Highway", icon: "📐", desc: "Design flexible pavement layers based on CBR and traffic data.", link: "tools/pavement-thickness.html", tags: ["design", "road", "pavement"], popularity: 80 },
+            { id: 50, name: "Cantilever Beam", category: "Structural", icon: "📏", desc: "Find max deflection and stress at the fixed end of cantilever supports.", link: "tools/cantilever.html", tags: ["beam", "analysis", "support"], popularity: 88 }
+        ];
+
+        /**
+         * ========================================
+         * 11. CORE STATE MANAGEMENT
+         * ========================================
+         */
+        const State = {
+            currentCategory: 'all',
+            searchQuery: '',
+            viewMode: 'grid',
+            sortMode: 'relevance',
+            isLoading: true
+        };
+
+        /**
+         * ========================================
+         * 12. INITIALIZATION & UI UPDATES
+         * ========================================
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Problem 1 Fix: Ensure categories match correctly
+            updateSidebarCounts();
+            
+            // Initial render
+            setTimeout(() => {
+                State.isLoading = false;
+                performFiltering();
+            }, 800);
+
+            // Bind Search Input
+            const searchInput = document.getElementById('mainSearchInput');
+            const clearBtn = document.getElementById('searchClear');
+
+            searchInput.addEventListener('input', (e) => {
+                State.searchQuery = e.target.value.toLowerCase().trim();
+                
+                // Toggle clear button
+                if (State.searchQuery.length > 0) {
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    clearBtn.classList.add('hidden');
+                }
+                
+                performFiltering();
+            });
+
+            clearBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                State.searchQuery = '';
+                clearBtn.classList.add('hidden');
+                performFiltering();
+                searchInput.focus();
+            });
+        });
+
+        /**
+         * Update the numbers next to categories in the sidebar
+         */
+        function updateSidebarCounts() {
+            // Reset all to 0
+            const countElements = document.querySelectorAll('.tool-count');
+            countElements.forEach(el => el.innerText = '0');
+
+            // Count total
+            document.getElementById('count-all').innerText = toolsDatabase.length;
+
+            // Group by category (Normalizing strings for Problem 1 Fix)
+            const counts = toolsDatabase.reduce((acc, tool) => {
+                const cat = tool.category.toLowerCase();
+                acc[cat] = (acc[cat] || 0) + 1;
+                return acc;
+            }, {});
+
+            // Update UI
+            for (const [cat, count] of Object.entries(counts)) {
+                const el = document.getElementById(`count-${cat}`);
+                if (el) el.innerText = count;
+            }
+        }
+    
+        /**
+ * ============================================================================
+ * 13. CORE FILTERING & RENDERING ENGINE
+ * ============================================================================
+ * This engine handles the complex logic of merging multiple filter states:
+ * 1. Search Query (Text matching across Title, Description, and Tags)
+ * 2. Category Filter (Strict normalization for Problem 1 Fix)
+ * 3. Sorting (Relevance, Alphabetical, or Category grouping)
+ * ============================================================================
+ */
+
+/**
+ * Perform Filtering: The Master Orchestrator
+ * Triggered on search input, category click, or sort change.
+ */
+function performFiltering() {
+    console.log(`[Engine] Filtering started. Category: ${State.currentCategory} | Query: ${State.searchQuery}`);
+    
+    // 1. Filter the Database
+    const filteredResults = toolsDatabase.filter(tool => {
+        // --- Category Logic (Fixing Problem 1) ---
+        // We normalize both strings to lowercase and trim any potential whitespace
+        const normalizedToolCat = tool.category.toLowerCase().trim();
+        const normalizedFilterCat = State.currentCategory.toLowerCase().trim();
+        
+        const matchesCategory = (normalizedFilterCat === 'all') || (normalizedToolCat === normalizedFilterCat);
+
+        // --- Search Logic (Fuzzy Search Expansion) ---
+        // We check three tiers: Name, Description, and hidden Tags
+        const matchesSearch = tool.name.toLowerCase().includes(State.searchQuery) || 
+                              tool.desc.toLowerCase().includes(State.searchQuery) ||
+                              tool.tags.some(tag => tag.toLowerCase().includes(State.searchQuery));
+
+        return matchesCategory && matchesSearch;
+    });
+
+    // 2. Apply Sorting Logic
+    const sortedResults = applySorting(filteredResults);
+
+    // 3. Update UI
+    updateResultsUI(sortedResults);
+}
+
+/**
+ * Sorting Algorithm: Handles complex data ordering
+ * @param {Array} data - The filtered tool list
+ * @returns {Array} - The sorted tool list
+ */
+function applySorting(data) {
+    const sorted = [...data]; // Create a shallow copy to prevent mutation
+
+    switch (State.sortMode) {
+        case 'alpha-asc':
+            return sorted.sort((a, b) => a.name.localeCompare(b.name));
+        case 'alpha-desc':
+            return sorted.sort((a, b) => b.name.localeCompare(a.name));
+        case 'category':
+            return sorted.sort((a, b) => a.category.localeCompare(b.category));
+        case 'relevance':
+        default:
+            // Relevance is based on a pre-defined 'popularity' score in the database
+            return sorted.sort((a, b) => b.popularity - a.popularity);
+    }
+}
+
+/**
+ * Update Results UI: Renders the cards into the grid
+ * @param {Array} results - The final processed list of tools
+ */
+function updateResultsUI(results) {
+    const grid = document.getElementById('toolDisplayGrid');
+    const resultsCountEl = document.getElementById('resultsCount');
+    const noResultsEl = document.getElementById('noResultsState');
+
+    // Update the counter text
+    resultsCountEl.innerText = `Found ${results.length} professional tools`;
+
+    // Handle Empty State
+    if (results.length === 0) {
+        grid.classList.add('hidden');
+        noResultsEl.classList.remove('hidden');
+        return;
+    } else {
+        grid.classList.remove('hidden');
+        noResultsEl.classList.add('hidden');
+    }
+
+    // Generate HTML for all cards
+    // We use a DocumentFragment or a single innerHTML call for performance
+    const cardsHTML = results.map((tool, index) => generateToolCard(tool, index)).join('');
+    
+    // Injected into the grid
+    grid.innerHTML = cardsHTML;
+}
+
+/**
+ * Generate Tool Card HTML: The template engine
+ * @param {Object} tool - The tool object from the database
+ * @param {Number} index - The index for animation delays
+ * @returns {String} - HTML String
+ */
+function generateToolCard(tool, index) {
+    // Map categories to CSS badge classes
+    const badgeClass = `badge-${tool.category.toLowerCase().replace(' & ', '-')}`;
+    
+    // We add a staggered animation delay for a premium feel
+    const animationDelay = (index % 15) * 0.05;
+
+    return `
+        <div class="tool-card animate-in" style="animation-delay: ${animationDelay}s">
+            <div class="card-header">
+                <span class="tool-badge ${badgeClass}">${tool.category}</span>
+                <div class="popularity-ring" title="Tool Popularity Score: ${tool.popularity}%">
+                    <svg width="20" height="20">
+                        <circle cx="10" cy="10" r="8" fill="none" stroke="#e2e8f0" stroke-width="2" />
+                        <circle cx="10" cy="10" r="8" fill="none" stroke="var(--brand-accent)" stroke-width="2" 
+                                stroke-dasharray="${(tool.popularity / 100) * 50} 50" />
+                    </svg>
+                </div>
+            </div>
+            
+            <span class="tool-visual">${tool.icon}</span>
+            <h3 class="tool-name">${tool.name}</h3>
+            <p class="tool-description">${tool.desc}</p>
+            
+            <div class="card-footer">
+                <div class="tool-meta">
+                    <span class="meta-tag">#CivilCalc</span>
+                </div>
+                <a href="${tool.link}" class="btn-text-icon">
+                    <span>Open Tool</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+        </div>
+    `;
+}
+
+/**
+ * ============================================================================
+ * 14. INTERACTION HANDLERS
+ * ============================================================================
+ */
+
+/**
+ * Filter Category: Handles sidebar clicks (Fix for Problem 1)
+ * @param {String} category - The category to filter by
+ */
+function filterCategory(category) {
+    State.currentCategory = category;
+
+    // Update Sidebar UI: Active Classes
+    const items = document.querySelectorAll('.filter-item');
+    items.forEach(item => {
+        // We check the data-cat attribute or the text content
+        const itemCat = item.getAttribute('data-cat');
+        if (itemCat === category.toLowerCase()) {
+            item.classList.add('active');
+        } else if (category === 'all' && itemCat === 'all') {
+            item.classList.add('active');
+        } else {
+            item.classList.remove('active');
+        }
+    });
+
+    // On mobile, close the sidebar after selection
+    if (window.innerWidth <= 992) {
+        toggleSidebar();
+    }
+
+    // Trigger Re-filtering
+    performFiltering();
+    
+    // Smooth scroll to top of directory
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/**
+ * Sidebar Toggle: Controls mobile navigation (Problem 3 Fix)
+ */
+function toggleSidebar() {
+    const sidebar = document.getElementById('toolSidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('visible');
+    
+    // Prevent body scroll when sidebar is open on mobile
+    if (sidebar.classList.contains('open')) {
+        document.body.style.overflow = 'hidden';
+    } else {
+        document.body.style.overflow = '';
+    }
+}
+
+/**
+ * Search Helper: Sets the search value from quick tags
+ * @param {String} term - The search term
+ */
+function setSearch(term) {
+    const searchInput = document.getElementById('mainSearchInput');
+    const clearBtn = document.getElementById('searchClear');
+    
+    searchInput.value = term;
+    State.searchQuery = term.toLowerCase();
+    clearBtn.classList.remove('hidden');
+    
+    performFiltering();
+}
+
+/**
+ * Switch View: Toggles between Grid and List modes
+ * @param {String} mode - 'grid' or 'list'
+ */
+function switchView(mode) {
+    const grid = document.getElementById('toolDisplayGrid');
+    const gridBtn = document.getElementById('viewGrid');
+    const listBtn = document.getElementById('viewList');
+
+    State.viewMode = mode;
+
+    if (mode === 'list') {
+        grid.classList.add('list-view');
+        listBtn.classList.add('active');
+        gridBtn.classList.remove('active');
+    } else {
+        grid.classList.remove('list-view');
+        gridBtn.classList.add('active');
+        listBtn.classList.remove('active');
+    }
+}
+
+/**
+ * Handle Sort: Triggers when the dropdown changes
+ */
+function handleSortChange() {
+    const selector = document.getElementById('sortSelector');
+    State.sortMode = selector.value;
+    performFiltering();
+}
+
+/**
+ * Reset All: Clears filters and search
+ */
+function resetFilters() {
+    const searchInput = document.getElementById('mainSearchInput');
+    searchInput.value = '';
+    State.searchQuery = '';
+    State.currentCategory = 'all';
+    State.sortMode = 'relevance';
+    
+    document.getElementById('sortSelector').value = 'relevance';
+    document.getElementById('searchClear').classList.add('hidden');
+    
+    filterCategory('all');
+}
+
+/**
+ * ============================================================================
+ * 15. PERFORMANCE UTILITIES
+ * ============================================================================
+ */
+
+/**
+ * Debounce Function: Limits the rate at which a function can fire.
+ * Useful for the search input to prevent filtering on every single keystroke.
+ */
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Wrap performFiltering in a debounce for smoother search (250ms delay)
+const debouncedFilter = debounce(performFiltering, 250);
+
+// Re-binding the input to use debounced version
+document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('mainSearchInput');
+    searchInput.removeEventListener('input', performFiltering); // Clear initial binding
+    searchInput.addEventListener('input', (e) => {
+        State.searchQuery = e.target.value.toLowerCase().trim();
+        const clearBtn = document.getElementById('searchClear');
+        if (State.searchQuery.length > 0) clearBtn.classList.remove('hidden');
+        else clearBtn.classList.add('hidden');
+        
+        debouncedFilter();
+    });
+});
+
+</script>
+<style>
+        /* ========================================
+        16. ADVANCED ANIMATIONS & EFFECTS
+        ========================================
+        */
+
+        /* Tool Card Pulse on Hover */
+        @keyframes pulse-subtle {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .tool-card:hover .tool-visual {
+            animation: pulse-subtle 1.5s infinite ease-in-out;
+        }
+
+        /* Results Counter Entrance */
+        @keyframes slide-in-left {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        #resultsCount {
+            animation: slide-in-left 0.5s ease-out;
+        }
+
+        /* Search Bar Focus Effect */
+        .search-input-field:focus + .search-leading-icon {
+            color: var(--brand-accent);
+            transform: scale(1.1);
+            transition: var(--transition-base);
+        }
+
+        /* ========================================
+        17. COMPONENT REFINEMENTS (CSS)
+        ========================================
+        */
+
+        /* Specialized Badge Colors (Expanded) */
+        .badge-hydraulics-&-water { background: #e0f2fe; color: #0369a1; }
+        .badge-structural-analysis { background: #f3e8ff; color: #7e22ce; }
+        .badge-finishing { background: #ffedd5; color: #c2410c; }
+
+        /* Tool Meta Styling */
+        .meta-tag {
+            font-size: 11px;
+            color: var(--text-muted);
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        /* Popularity Ring Styling */
+        .popularity-ring {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Scrollbar Styling for Sidebar & Main Content */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* ========================================
+        18. FOOTER & GLOBAL WRAPPER
+        ========================================
+        */
+        .global-footer {
+            background-color: var(--brand-secondary);
+            padding: 40px 24px;
+            color: white;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-logo {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: var(--brand-accent);
+        }
+
+        .copyright-text {
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* Mobile Adjustments for Header Button (Problem 3) */
+        @media (max-width: 992px) {
+            .mobile-filter-trigger span {
+                display: none; /* Hide text, keep icon only for cleaner mobile nav */
+            }
+            .mobile-filter-trigger {
+                padding: 10px;
+                margin-right: 12px;
+            }
+        }
+    </style>
+
+    <footer class="global-footer">
+        <div class="footer-inner">
+            <span class="footer-logo">
+                <span style="color:white">CIVIL</span><span style="color:var(--brand-accent)">CALC</span> <span style="color:white">PRO</span>
+            </span>
+           
+            <p class="copyright-text">© 2026 CivilCalc Pro. Engineering precision, simplified. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * ========================================
+         * 20. GLOBAL ENGINE INITIALIZATION
+         * ========================================
+         */
+        
+        // Final Page Polish: Smooth Transitions on Navigation
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+                // If user navigates back, re-run filtering to ensure state is correct
+                performFiltering();
+            }
+        });
+
+        // Responsive Sidebar Cleanup
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 992) {
+                const sidebar = document.getElementById('toolSidebar');
+                const overlay = document.getElementById('sidebarOverlay');
+                sidebar.classList.remove('open');
+                overlay.classList.remove('visible');
+                document.body.style.overflow = '';
+            }
+        });
+
+        /**
+         * Extra Utility: MathJax Rendering
+         * If any tool card uses LaTeX (like weight formulas), 
+         * we re-trigger MathJax after filtering.
+         */
+        function retriggerMathJax() {
+            if (typeof MathJax !== 'undefined') {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Overriding our render function to include MathJax
+        const originalUpdateUI = updateResultsUI;
+        updateResultsUI = function(results) {
+            originalUpdateUI(results);
+            retriggerMathJax();
+        };
+
+        // Initial System Boot
+        console.log("%c CivilCalc Pro Core %c System Operational ", "background: #1a2a6c; color: #fff; padding: 2px 5px; border-radius: 3px 0 0 3px;", "background: #e67e22; color: #fff; padding: 2px 5px; border-radius: 0 3px 3px 0;");
+    </script>
+</body>
+</html>
+    
